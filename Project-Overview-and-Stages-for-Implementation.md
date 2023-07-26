@@ -1,4 +1,3 @@
-Welcome to the Athena wiki!
 # Athena
 An optimizing compiler that implements a custom language
 
