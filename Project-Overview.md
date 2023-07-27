@@ -1,6 +1,9 @@
 # Athena
 An optimizing compiler that implements a custom language
 
+This entire Wiki was written parallelly to the project build, rather than an afterthought. This means, a lot of what you are about to read is my thought process at that point in the project jotted down. As a result, in some places you might see things written that I did not end up doing later. While the project goes on, these notes might be only be scattershot useful because they aren't the most cohesive. This, however, is something I do plan to change as and when I get time to improve the documentation. Feel free to contact me if you spot any mistakes, non-optimal work or factual incorrectness. Happy reading!
+
+
 ## Description:
 
 *  At this moment I don't know how it is going to be implemented. The lexer itself seems to have multiple ways to implement it: simply recogniizng characters and hence strings, using regular expressions, converting regular expressions to an NFA and so on. However, using a conversion to a simple transition diagram is the same as an if-else or a switch-case construct because it's not like we're gonna build a graph! once we are on a state, we don't need to keep track of the previous states. We know the rules that get us to the next state and that is enough. So if we have a variable 'state' and a switch case with a case for each state in the transition diagram, that will successfully simulate the transition diagram.
@@ -10,23 +13,25 @@ An optimizing compiler that implements a custom language
 ##  The parser and lexical analyzer: 
 
 ### Notes for the parser:
-*  The grammar for our language must be defined using some data structure first.
+*  The grammar for our language must be defined using some data structure first ?
 *  We will create a recursive descent parser that will be initiated to a node (though we don't necessarily need to create the actual tree) that denotes the start of the program.
 *  The parser will read one token at a time (tokens will be an output from the lexer)
-*  Each non-terminal in the grammar will have a function corresponding to it that makes appropriate recursive calls to the parse function
+*  Each non-terminal in the grammar will have a parse function corresponding to it that makes appropriate recursive calls to other parse functions. 
 *  Every time we encounter a non-terminal, we call it's corresponding parse function. This function figures out which production for that non-terminal starts with the current lookahead symbol, and uses that production to analyze that sub-problem
-*  The parser will generate an abstract syntax tree for the codegen to work with -> each construct will have a tree class associated with it
+*  The parser will generate an abstract syntax tree for the codegen to work with -> each construct will have a tree class associated with it.
+
+Note: Later it was realized that the code generation can be done through the tree node constructors themselves.
 
 ### Notes for the lexer:
 
 *  We don't need to lex the entire input code and store all the tokens in a huge buffer that the parser then has to read from. Instead, we'll define a function GetToken() in the lexer, that the parser will call every time it needs the next token
 *  When lexing the token, instead of making a system call for every token (to read it from the file we need to access the file system, and that will require a system call (I think)), We will use two buffers, each of length N where N is the size of one block. Through a single system call, we will first fill the buffer. When the end of a buffer is reached, we fill the second buffer and transfer our pointer to the start of that buffer. Refer to the Dragon Book.
 * There are basically three ways the lexical analysis can go:
-        - For each time we scan a token, we run through all possible transition diagrams (for keywords, identifiers etc) in an appropriate order (for example, the ones for keywords should be checked before identifiers else a keyword will be accepted as an identifier).
-        - We parallelly run through all transition diagrams, and see which ones accept. Then choose base on some preference order (eg. keyword > identifier)
+        * For each time we scan a token, we run through all possible transition diagrams (for keywords, identifiers etc) in an appropriate order (for example, the ones for keywords should be checked before identifiers else a keyword will be accepted as an identifier).
+        * We parallelly run through all transition diagrams, and see which ones accept. Then choose base on some preference order (eg. keyword > identifier)
 
-        - Recommended: We combine all transition diagrams into one. (which is what we generally do when we manually create NFA's)
-* **The Knuth-Morris-Pratt algorithm to search for a substring:** 
+        * Recommended: We combine all transition diagrams into one. (which is what we generally do when we manually create NFA's)
+* **Considre using the Knuth-Morris-Pratt algorithm to search for a substring** 
 * Restricting token tags to only the defined types: in the token class, we will define the 'tag' not as an int, but as an enum type 'tokenTag'. This enum will be defined in a Tag class somewhere, and will list out all the tokens we are allowed to have. In the LLVM source code, the word 'kind' is used to refer to tags (as in, what 'kind' of token this is) and the enum 'TokenKind' Does NOT directly contain a list of tokens, but rather 'populates' itself (from what I've understood) from another file TokenKinds.def (that contains a list of all tokens) using a macro 'TOK'.
 
 ### Symbol table:
@@ -68,11 +73,17 @@ int main()
 
 * Each family of classes will be in a separate file (tokens, nodes etc)
 * Different stages of the compiler must be more or less independent of each other - this is to make it easier to upgrade our compiler
-* functions that recursively eat up non-terminals 
-* functions that instantiate nodes for the abstract syntax tree and performs other semantic actions
-* functions that report errors ? 
-* class definitions for tokens 
-* symbol table implementation (what info do I store?)
+* separate header and source directories.
+* Use CMake to generate a makefile, which is then built using make.
+* Modules:
+	* Main Lexer class: contains functions for reading characters, getting tokens, spitting tokens back, printing errors.
+	* Main parser class.
+	* Set of parser functions.
+	* Token classes
+	* Tree Node classes
+	* Input buffer system and file handling
+	* Symbol table management
+	* Codegen functions for the nodes
 
 ## Approach
 After a lot of contemplation, staring at my screen, scanning through the LLVM kaleidoscope website, going back and forth through the dragon book, almost committing to reading other resources instead and wondering what I'm doing with my life, I have come to a conclusion that writing a full blown compiler in my first draft (or whatever you wanna call it) of code is too hard to be practical. I'm new to all this, and for someone new to stuff, there sure is a lot to consider. So what I'm gonna do is go in stages. I'm gonna start with a very basic non-turing complete language, and build up from there. 
