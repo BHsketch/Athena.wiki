@@ -11,8 +11,9 @@ First of all, let me clear why we need a 'tree' in the first place. If you've go
 
 ```
   +
- /  \
-a	 b
+ / \
+a   b
+
 ```
 
 Coming to all those "extra" non-terminals, it is relatively simpler to understand why you want them in the grammar (Why they are **not** required in an AST will become apparent when I explain the first reason) 
