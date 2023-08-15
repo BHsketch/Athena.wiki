@@ -114,11 +114,13 @@ notice, that this does not have a main function or anything depicting a "startin
 * program -> block
 * block -> { stmts }
 * stmts -> block | decl stmts | assign stmts | phi
-* decl -> double id ; | bool id ;
-* assign -> id = expr ;
+* decl -> double loc ; | bool loc ;
+* assign -> loc = expr ;
 * expr -> term + expr | term - expr | term
 * term -> factor * term | factor / term | factor 
-* factor -> num | id | (expr)
+* factor -> num | loc | (expr)
+* loc -> id offset
+* offset -> [expr] offset | phi
 
 Note that the expression is built up in layers so as to separate the precedence of +, - with that of \*, \
 Consider both of those pairs to be left associative
