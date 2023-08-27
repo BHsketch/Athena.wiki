@@ -1,15 +1,15 @@
-[Home](https://github.com/BHsketch/Athena/wiki)
+[**Home**](https://github.com/BHsketch/Athena/wiki)
 <br>
 
-[Project Overview](https://github.com/BHsketch/Athena/wiki/Project-Overview)
+[**Project Overview**](https://github.com/BHsketch/Athena/wiki/Project-Overview)
 <br>
 
 <details>
 <summary>
-Beginners Start Here
+<b>Beginners Start Here</b>
 </summary>
 <br>
 
-[Abstract Syntax Trees](https://github.com/BHsketch/Athena/wiki/Abstract-Syntax-Tree)
+[**Abstract Syntax Trees**](https://github.com/BHsketch/Athena/wiki/Abstract-Syntax-Tree)
 
 </details>
