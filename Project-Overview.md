@@ -4,11 +4,24 @@ An optimizing compiler that implements a custom language
 This entire Wiki was written parallelly to the project build, rather than an afterthought. This means, a lot of what you are about to read is my thought process at that point in the project jotted down. As a result, in some places you might see things written that I did not end up doing later. While the project goes on, these notes might be only be scattershot useful because they aren't the most cohesive. This, however, is something I do plan to change as and when I get time to improve the documentation. Feel free to contact me if you spot any mistakes, non-optimal work or factual incorrectness. Happy reading!
 
 
-## Description:
+## Description and The Initial Dilemma:
+* So, well. Another compiler huh. Does this do anything new? Well...not at the moment. I started building this with no idea how to build compilers, so it seems I'm gonna be more occupied with learning that at the moment. Once that part becomes easier, I might start thinking about the other stuff.
 
-*  At this moment I don't know how it is going to be implemented. The lexer itself seems to have multiple ways to implement it: simply recogniizng characters and hence strings, using regular expressions, converting regular expressions to an NFA and so on. However, using a conversion to a simple transition diagram is the same as an if-else or a switch-case construct because it's not like we're gonna build a graph! once we are on a state, we don't need to keep track of the previous states. We know the rules that get us to the next state and that is enough. So if we have a variable 'state' and a switch case with a case for each state in the transition diagram, that will successfully simulate the transition diagram.
+* What is confusing is that there are multiple ways to implement things and it's hard to analyse the weights simplicity of implementation and efficiency of code carry. So the winner seems hard to determine in their tradeoff.
+The lexer itself seems to have multiple ways to implement it: simply recogniizng characters and hence strings, using regular expressions, converting regular expressions to an NFA and so on. However, using a conversion to a simple transition diagram is the same as an if-else or a switch-case construct because it's not like we're gonna build a graph! once we are on a state, we don't need to keep track of the previous states. We know the rules that get us to the next state and that is enough. So if we have a variable 'state' and a switch case with a case for each state in the transition diagram, that will successfully simulate the transition diagram.
 
-* Here is the difference between what I'm thinking of doing and a tool like lex: For what I'm doing, I'll have to take the regular expressions corresponding to my language, manually convert them to transition diagrams and implement the transition diagrams in the program. If implemented as a tool like lex, however, the only thing I'll have to do if I want to introduce changes to the language is change the input regular expressions. The rest will be handled by the tool
+* **Using lex or yacc?** :  Here is the difference between what I'm thinking of doing and a tool like lex: For what I'm doing, I'll have to take the regular expressions corresponding to my language, manually convert them to transition diagrams and implement the transition diagrams in the program. So if I decide to change the language specs for whatever reason, I'll have to manually change the logic for my transition diagrams. If implemented using a tool like lex, however, the only thing I'll have to do if I want to introduce changes to the language is change the input regular expressions. The rest will be handled by the tool.
+This is only a rough description, but I hope it get's the point through.
+
+## Modules
+- **Main:**
+	Creates the lexer and parser objects, and calls the base parser function ***stmts()*** that triggers recursive-descent parsing of the code.
+- **Lexical Analyser (lexer):**
+	Handles the reading and tokenization of input source code. It uses some basic file handling to read characters, maintains the input buffer for them, recognizes groups of them as words or numbers, and converts them to tokens. The parser can be told to read the next token using the ***getToken()*** function. (This function links the parser to the lexer)
+- **Parser:**
+	The parser reads the tokenized code in accordance with the grammar (carefully comparing it's format to that of the grammar), stores all the important information it gathers along the way from the code in a data structure called the symbol table (to be used during and after parsing), and creates an **Abstract Syntax Tree** (don't know what that is? Check out the beginners section of this wiki) which makes it easier for the next phase of the compiler to generate **intermediate code**.
+- **Tree:**
+	The tree module stores the classes that form the node structure for my abstract syntax tree.
 
 ##  The parser and lexical analyzer: 
 
