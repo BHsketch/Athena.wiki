@@ -24,7 +24,7 @@ Modeling operators like “==” and “&&” as words, instead of simple number
 Readability is something that has always sounded more like a feature rather than a necessity, however, the bigger the codebases I work with, the more necessary that seems.
 
 ### When in a compiler, do as lex and yacc do
-Readability is something that has always sounded more like a feature rather than a necessity, however, the bigger the codebases I work with, the more necessary that seems.
+Currently, I have kept the lexer and parser as simple as possible. I haven’t yet dove deep into how they work but on a cursory level, lex implements a transition diagram in code. There seem to be some nuances that make this approach better than a simple SWITCH-CASE / IF statement.
 
 ### Move semantics?
-Readability is something that has always sounded more like a feature rather than a necessity, however, the bigger the codebases I work with, the more necessary that seems.
+In the kaleidoscope tutorials, they seem to have used move semantics. Looks like it could be a useful thing to incorporate. However, I haven’t yet done it because I didn’t wanna bite off more than I could chew.
