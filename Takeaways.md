@@ -1,6 +1,8 @@
 # Takeaways - what I have learnt so far.
 
 ## Some macro and micro decisions
+
+### Stage-wise approach
 After a lot of contemplating, I realized there was much to consider, and I wasn’t a robot. So I decided to take some baby steps and work on a non-Turing-complete language first. This was good because it allowed me to get started instead of just staring at the screen.
 
 ### Input double-buffer
