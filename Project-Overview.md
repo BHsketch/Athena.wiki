@@ -26,12 +26,11 @@ This is only a rough description, but I hope it get's the point through.
 ##  The parser and lexical analyzer: 
 
 ### Notes for the parser:
-*  The grammar for our language must be defined using some data structure first ?
 *  We will create a recursive descent parser that will be initiated to a node (though we don't necessarily need to create the actual tree) that denotes the start of the program.
 *  The parser will read one token at a time (tokens will be an output from the lexer)
 *  Each non-terminal in the grammar will have a parse function corresponding to it that makes appropriate recursive calls to other parse functions. 
 *  Every time we encounter a non-terminal, we call it's corresponding parse function. This function figures out which production for that non-terminal starts with the current lookahead symbol, and uses that production to analyze that sub-problem
-*  The parser will generate an abstract syntax tree for the codegen to work with -> each construct will have a tree class associated with it.
+*  The parser will generate an abstract syntax tree for the intermediate-code-generator to work with -> each construct will have a tree class associated with it.
 
 Note: Later it was realized that the code generation can be done through the tree node constructors themselves.
 
@@ -44,7 +43,7 @@ Note: Later it was realized that the code generation can be done through the tre
         * We parallelly run through all transition diagrams, and see which ones accept. Then choose base on some preference order (eg. keyword > identifier)
 
         * Recommended: We combine all transition diagrams into one. (which is what we generally do when we manually create NFA's)
-* **Considre using the Knuth-Morris-Pratt algorithm to search for a substring** 
+* **Consider using the Knuth-Morris-Pratt algorithm to search for a substring** 
 * Restricting token tags to only the defined types: in the token class, we will define the 'tag' not as an int, but as an enum type 'tokenTag'. This enum will be defined in a Tag class somewhere, and will list out all the tokens we are allowed to have. In the LLVM source code, the word 'kind' is used to refer to tags (as in, what 'kind' of token this is) and the enum 'TokenKind' Does NOT directly contain a list of tokens, but rather 'populates' itself (from what I've understood) from another file TokenKinds.def (that contains a list of all tokens) using a macro 'TOK'.
 
 ### Symbol table:
